@@ -139,6 +139,20 @@ Open:
    - "Identify sales orders that have broken or incomplete flows"
 4. Ask an off-topic question (e.g., "Write a poem") to show guardrails.
 
+## Screenshots
+
+### Graph Overview
+
+![Graph Overview](assets/screenshots/01-overview.png)
+
+### Node Inspector
+
+![Node Inspector](assets/screenshots/02-node-inspector.png)
+
+### Conversational Query
+
+![Conversational Query](assets/screenshots/03-chat-query.png)
+
 ## Submission Checklist Alignment
 
 - Working app + API: implemented.
