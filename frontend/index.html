@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAP O2C Graph Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/app-static/styles.css" />
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">Forward Deployed Engineer Assignment</p>
+      <h1>SAP O2C Context Graph</h1>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel graph-panel">
+      <div class="panel-top">
+        <div class="search-wrap">
+          <input id="searchInput" type="text" placeholder="Search by ID, label, or entity..." />
+          <button id="searchBtn">Search</button>
+        </div>
+        <div class="actions">
+          <button id="overviewBtn">Overview</button>
+          <button id="resetBtn">Reset View</button>
+        </div>
+      </div>
+      <div id="graph"></div>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+
+    <aside class="side-column">
+      <section class="panel detail-panel">
+        <h2>Node Inspector</h2>
+        <div id="nodeDetail" class="detail-content">Click a node to inspect metadata and relationships.</div>
+      </section>
+
+      <section class="panel chat-panel">
+        <h2>Conversational Query</h2>
+        <div id="exampleQueries" class="example-queries"></div>
+        <div id="chatLog" class="chat-log"></div>
+        <form id="chatForm" class="chat-form">
+          <textarea id="chatInput" placeholder="Ask about orders, deliveries, billing, payments..." rows="3"></textarea>
+          <button type="submit">Ask</button>
+        </form>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/app-static/app.js"></script>
+</body>
+</html>
