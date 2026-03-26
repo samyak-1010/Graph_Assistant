@@ -120,6 +120,17 @@ Open:
 - App: `http://127.0.0.1:8000/`
 - API docs: `http://127.0.0.1:8000/docs`
 
+### Deploy on Vercel
+
+- Keep `app.py` at repository root as the FastAPI entrypoint.
+- In Vercel Project Settings:
+  - Framework Preset: `Other`
+  - Root Directory: repository root
+  - Build Command: leave empty
+  - Output Directory: leave empty
+- Add environment variable:
+  - `GEMINI_API_KEY` (optional for dynamic NL->SQL; template queries still work without it)
+
 ## Project Structure
 
 - `backend/ingest.py` - JSONL to SQLite ingestion pipeline

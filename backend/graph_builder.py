@@ -6,7 +6,10 @@ import sqlite3
 import networkx as nx
 import os
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+DB_PATH = os.getenv(
+    "O2C_DB_PATH",
+    "/tmp/o2c.db" if os.getenv("VERCEL") else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+)
 
 
 def get_db(db_path=None):

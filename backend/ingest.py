@@ -8,7 +8,10 @@ import os
 import glob
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "sap-o2c-data")
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+DB_PATH = os.getenv(
+    "O2C_DB_PATH",
+    "/tmp/o2c.db" if os.getenv("VERCEL") else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+)
 
 
 def read_jsonl(directory):

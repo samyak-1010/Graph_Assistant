@@ -12,7 +12,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+DB_PATH = os.getenv(
+    "O2C_DB_PATH",
+    "/tmp/o2c.db" if os.getenv("VERCEL") else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "o2c.db")
+)
 
 # Lazy-loaded Gemini model
 _model = None
